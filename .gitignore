@@ -1,0 +1,39 @@
+
+## ignore folder
+data/
+data/*.csv
+data/*.csv.gz
+kmeans/
+new_data/
+cat > .gitignore << EOF
+# Virtual environments
+topic_modeling_env/
+venv/
+env/
+*.json
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+*.csv
+src/analysis/figure
+*.jsonl
+src/analysis/.Rproj.user
+
+# Environment variables
+.env
+.DS_Store
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+EOF
+
+.env
+.Rproj.user
+
