@@ -81,8 +81,8 @@ plot_taxonomy_distribution <- function(taxonomy_binary) {
     theme_minimal() +
     theme(
       axis.title.y = element_blank(),
-      axis.text.x = element_text(size = 15, color = "black"),
-      axis.text.y = element_text(size = 15, color = "black", hjust = 1, margin = margin(r = 8)),
+      axis.text.x = element_text(size = 22, color = "black"),
+      axis.text.y = element_text(size = 22, color = "black", hjust = 1, margin = margin(r = 8)),
       axis.title.x = element_blank(),
       panel.grid.major.x = element_line(color = "grey90", size = 0.5),
       panel.grid.minor.x = element_blank(),
@@ -98,7 +98,7 @@ plot_taxonomy_distribution <- function(taxonomy_binary) {
     geom_text(
       aes(label = paste0(round(percent, 1), "%")),
       hjust = -0.1,
-      size = 5,
+      size = 7,
       color = "black"
     )
   

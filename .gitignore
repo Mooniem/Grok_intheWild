@@ -17,17 +17,21 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
-*.csv
+# *.csv
 src/analysis/figure
 *.jsonl
 src/analysis/.Rproj.user
-
+src/analysis/.Rproj
+src.Rproj
+analysis.Rproj
 # Environment variables
 .env
 .DS_Store
 
 # Logs
 *.log
+.Rhistory
+
 
 # OS
 .DS_Store
@@ -36,4 +40,4 @@ EOF
 
 .env
 .Rproj.user
-
+.Rproj

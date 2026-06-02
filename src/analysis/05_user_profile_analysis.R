@@ -114,7 +114,7 @@ top_10<-user_model_cluster %>%
   arrange(-n) %>% 
   head(10)
 
-cluster_order<-top_15$user_cluster  
+cluster_order<-top_20$user_cluster  
   
   
   
@@ -162,9 +162,16 @@ test_df <-merged_user_task_taxonomy_df %>%
 
 # Figure 8 
 colors_4_role<- c(  "#0a9396", "#001219","#9b2226","#94d2bd")
+
 cross_user_cluster_roles%>% 
   filter(Roles %in% c("advocate","adversary","truth arbiter","creative partner")) %>% 
-  mutate(Roles = factor(Roles, levels=c("advocate","adversary","truth arbiter","creative partner"))) %>% 
+  mutate(
+    Roles = factor(
+      Roles,
+      levels = c("advocate","adversary","truth arbiter","creative partner"),
+      labels = c("Advocate","Adversary","Truth Arbiter","Creative Partner")
+    )
+  ) %>% 
   filter(user_cluster %in%cluster_order) %>%
   # filter(str_detect(user_cluster,"AI")) %>% 
   mutate(dummy = ifelse(Roles=="advocate",percent,-100)) %>% 
@@ -173,30 +180,30 @@ cross_user_cluster_roles%>%
   geom_text(
     aes(label = paste0(round(percent, 1), "%")),
     hjust = -0.05,
-    size = 4,
+    size = 7,
     color = "black")+
   scale_fill_manual(values=colors_4_role)+
   coord_flip()+
   facet_wrap2(
     ~Roles
   )+
-  scale_y_continuous(expand = expansion(mult = c(0, 0.25)))+
+  scale_y_continuous(expand = expansion(mult = c(0, 0.5)))+
   theme_minimal() +
   theme(
     axis.title.y = element_blank(),
-    axis.text.x = element_text(size = 14, color = "black"),
-    axis.text.y = element_text(size = 13, color = "black"),
+    axis.text.x = element_text(size = 23, color = "black",lineheight = 1.5),
+    axis.text.y = element_text(size = 23, color = "black",lineheight = 1.2),
     axis.title.x = element_blank(),
-    strip.text = element_text(size = 15, face = "bold",margin=margin(l=0.1,r=0.1,b=1,t=1)),
+    strip.text = element_text(size = 21, face = "bold",margin=margin(l=0.1,r=0.1,b=1,t=1)),
     strip.background = element_rect(fill = "grey95", color = "white"),
     panel.grid.major.x = element_line(color = "grey90", size = 0.5),
     panel.grid.minor.x = element_blank(),
     panel.grid.major.y = element_blank(),
     panel.grid.minor.y = element_blank(),
-    panel.spacing = unit(1, "lines"),
+    panel.spacing = unit(10, "mm"),
     plot.margin = margin(10, 10, 10, 10)
   ) 
-ggsave("./figure/cross_user_cluster_roles_reverse_top20.pdf",height = 9,width = 10)
+ggsave("./figure/cross_user_cluster_roles_reverse_top20.pdf",height = 13,width = 12)
 
 
 # Figure 14
@@ -208,7 +215,9 @@ ordering <- cross_user_cluster_roles %>%
 
 cross_user_cluster_roles%>% 
   filter(!Roles %in% c("advocate","adversary","truth arbiter","creative partner")) %>% 
-  mutate(Roles = factor(Roles, levels=c("oracle","platform guardian","stooge","platform insider","research subject","advisor")),
+  mutate(Roles = factor(Roles, 
+                        levels=c("oracle","platform guardian","stooge","platform insider","research subject","advisor"),
+                        labels=c("Oracle","Platform Guardian","Stooge","Platform Insider","Research Subject","Advisor")),
          user_cluster=factor(user_cluster,rev(ordering))) %>% 
   filter(user_cluster %in%cluster_order) %>% 
   mutate(dummy = ifelse(Roles=="oracle",percent,-100)) %>% 
@@ -244,8 +253,9 @@ ggsave("./figure/cross_user_cluster_roles_reverse_2_top20.pdf",width = 14,height
 
 
 cross_user_cluster_roles%>% 
+  mutate(Roles = str_to_title(Roles)) %>% 
   filter(user_cluster %in% cluster_order) %>% 
-  mutate(dummy = ifelse(Roles=="oracle",percent,-100)) %>% 
+  mutate(dummy = ifelse(Roles=="Oracle",percent,-100)) %>% 
   ggplot(aes(x=reorder(Roles,dummy), y=percent,fill=Roles))+
   geom_col(show.legend = FALSE)+
   geom_text(
